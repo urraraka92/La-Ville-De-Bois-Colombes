@@ -4,279 +4,440 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bienvenue sur le site de la ville de Bois-Colombes.">
-  <title>Ville de Bois-Colombes | Site officiel</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Bois-Colombes — Une ville à vivre</title>
+  <meta name="description" content="Actualités, services et événements de Bois-Colombes.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- EN-TÊTE -->
+  <div class="topbar">
+    <span>VILLE DE BOIS-COLOMBES</span>
+    <span>HAUTS-DE-SEINE · 92270</span>
+    <a href="https://bois-colombes.fr/ville-citoyenne/mairie-et-horaires-douverture/">
+      Horaires de la mairie ↗
+    </a>
+  </div>
+
   <header class="header">
-    <div class="topbar">
-      <span>VILLE DE BOIS-COLOMBES</span>
-      <span>Hauts-de-Seine · 92</span>
-    </div>
+    <a href="#accueil" class="logo">
+      <span class="logo-icon">BC</span>
+      <span>BOIS-COLOMBES
+        <small>UNE VILLE À VIVRE</small>
+      </span>
+    </a>
 
-    <nav class="navbar">
-      <a href="#" class="logo">
-        <span class="logo-icon">BC</span>
-        <span>BOIS-COLOMBES<small>Ville & territoire</small></span>
-      </a>
+    <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">
+      ☰
+    </button>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Ouvrir le menu" aria-expanded="false">
-        ☰
-      </button>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#ville">Ma ville</a></li>
-        <li><a href="#demarches">Mes démarches</a></li>
-        <li><a href="#actualites">Actualités</a></li>
-        <li><a href="#agenda">Agenda</a></li>
-        <li><a href="#contact" class="nav-contact">Contact</a></li>
-      </ul>
+    <nav class="navigation" id="navigation">
+      <a href="#ville">La ville</a>
+      <a href="#services">Mes démarches</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#actualites">Actualités</a>
+      <a href="#contact" class="nav-button">Contacter la mairie</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ACCUEIL -->
+    <!-- ACCUEIL AVEC PHOTO DE LA VRAIE MAIRIE -->
+
     <section class="hero" id="accueil">
+
+      <img
+        class="hero-image"
+        src="https://bois-colombes.fr/wp-content/uploads/2021/06/20160825_123700-420x236.jpeg"
+        alt="Hôtel de ville de Bois-Colombes et place de la République"
+      >
+
       <div class="hero-overlay"></div>
 
       <div class="hero-content">
-        <span class="eyebrow">BIENVENUE DANS VOTRE VILLE</span>
-        <h1>Bois-Colombes,<br>une ville à vivre.</h1>
+        <p class="eyebrow">BIENVENUE À BOIS-COLOMBES</p>
+
+        <h1>
+          Une ville à vivre,
+          <em>à chaque saison.</em>
+        </h1>
+
         <p>
-          Découvrez votre ville, ses services, ses actualités
-          et toutes les informations utiles au quotidien.
+          Retrouvez les services municipaux, les actualités,
+          les événements et toutes les informations utiles
+          de votre ville.
         </p>
 
         <div class="hero-buttons">
-          <a href="#ville" class="btn btn-primary">Découvrir la ville</a>
-          <a href="#demarches" class="btn btn-light">Mes démarches</a>
+          <a href="#agenda" class="button button-gold">
+            Voir les événements
+          </a>
+
+          <a href="#ville" class="button button-outline">
+            Découvrir la ville
+          </a>
         </div>
       </div>
 
-      <div class="hero-bottom">
-        <span>BOIS-COLOMBES · HAUTS-DE-SEINE</span>
-        <span>Une ville, une histoire, un avenir.</span>
-      </div>
+      <span class="hero-caption">
+        Hôtel de ville · Place de la République
+      </span>
+
     </section>
 
     <!-- RECHERCHE -->
-    <section class="search-section">
-      <div class="search-box">
-        <div>
-          <span class="eyebrow">BESOIN D'UNE INFORMATION ?</span>
-          <h2>Comment pouvons-nous vous aider ?</h2>
-        </div>
 
-        <form id="searchForm" class="search-form">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Rechercher une démarche, un service..."
-            aria-label="Rechercher sur le site"
-          >
-          <button type="submit">Rechercher →</button>
-        </form>
-        <p id="searchMessage" class="search-message" aria-live="polite"></p>
+    <section class="search-section">
+      <div>
+        <p class="eyebrow">VOS SERVICES</p>
+        <h2>Comment pouvons-nous vous aider ?</h2>
       </div>
+
+      <form id="searchForm" class="search-form">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Rechercher une information..."
+          aria-label="Rechercher"
+        >
+        <button type="submit">Rechercher →</button>
+      </form>
+
+      <p id="searchMessage" aria-live="polite"></p>
     </section>
 
-    <!-- ACCÈS RAPIDES -->
-    <section class="section" id="demarches">
+    <!-- SERVICES -->
+
+    <section class="section" id="services">
+
       <div class="section-heading">
         <div>
-          <span class="eyebrow">VOS SERVICES</span>
-          <h2>Les démarches du quotidien</h2>
+          <p class="eyebrow">LE QUOTIDIEN</p>
+          <h2>Les services de votre ville</h2>
         </div>
-        <a href="https://bois-colombes.fr/" class="text-link">
-          Tous les services →
+
+        <a href="https://bois-colombes.fr/">
+          Tous les services ↗
         </a>
       </div>
 
       <div class="services-grid">
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span class="service-icon">▤</span>
-          <h3>État civil</h3>
-          <p>Actes de naissance, mariage et décès.</p>
-          <span class="card-arrow">→</span>
+
+        <a class="service-card"
+           href="https://bois-colombes.fr/">
+          <span>01</span>
+          <h3>Démarches administratives</h3>
+          <p>État civil, pièces d'identité et formalités.</p>
+          <b>En savoir plus →</b>
         </a>
 
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span class="service-icon">⌂</span>
-          <h3>Famille et enfance</h3>
+        <a class="service-card"
+           href="https://bois-colombes.fr/">
+          <span>02</span>
+          <h3>Enfance et famille</h3>
           <p>Écoles, inscriptions et activités.</p>
-          <span class="card-arrow">→</span>
+          <b>En savoir plus →</b>
         </a>
 
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span class="service-icon">♧</span>
-          <h3>Urbanisme</h3>
-          <p>Travaux, logement et autorisations.</p>
-          <span class="card-arrow">→</span>
+        <a class="service-card"
+           href="https://bois-colombes.fr/">
+          <span>03</span>
+          <h3>Culture et sport</h3>
+          <p>Équipements, spectacles et loisirs.</p>
+          <b>En savoir plus →</b>
         </a>
 
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span class="service-icon">♙</span>
-          <h3>Vie associative</h3>
-          <p>Associations, loisirs et engagements.</p>
-          <span class="card-arrow">→</span>
+        <a class="service-card"
+           href="https://bois-colombes.fr/">
+          <span>04</span>
+          <h3>Environnement</h3>
+          <p>Propreté, espaces verts et cadre de vie.</p>
+          <b>En savoir plus →</b>
         </a>
+
       </div>
     </section>
 
-    <!-- PRÉSENTATION DE LA VILLE -->
+    <!-- NOUVELLE HALLE DU MARCHÉ : PHOTO MUNICIPALE -->
+
     <section class="city-section" id="ville">
-      <div class="city-image"></div>
+
+      <div class="city-image">
+        <img
+          src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_003.jpg"
+          alt="Nouvelle halle du marché du centre de Bois-Colombes"
+        >
+        <small>Photo : Photocolor – Richard Loret</small>
+      </div>
 
       <div class="city-content">
-        <span class="eyebrow">DÉCOUVRIR BOIS-COLOMBES</span>
-        <h2>Une ville vivante, proche de ses habitants.</h2>
+        <p class="eyebrow">LE CENTRE-VILLE</p>
+
+        <h2>Le marché du centre retrouve sa halle.</h2>
+
         <p>
-          Bois-Colombes est une commune des Hauts-de-Seine.
-          Découvrez ses quartiers, ses équipements, ses espaces
-          de vie et les initiatives qui font vivre la ville.
+          Inaugurée en novembre 2026, la nouvelle halle du marché
+          du centre permet de préserver la vie commerçante
+          au cœur de Bois-Colombes.
         </p>
-        <a href="https://bois-colombes.fr/" class="btn btn-primary">
-          Explorer la ville
+
+        <a class="button button-dark"
+           href="https://bois-colombes.fr/economie/photos-la-nouvelle-halle-du-marche-du-centre-officiellement-inauguree/">
+          Voir le reportage photo →
         </a>
       </div>
+
     </section>
 
-    <!-- ACTUALITÉS -->
-    <section class="section" id="actualites">
+    <!-- AGENDA : ÉVÉNEMENTS ANNONCÉS PAR LA VILLE -->
+
+    <section class="section agenda-section" id="agenda">
+
       <div class="section-heading">
         <div>
-          <span class="eyebrow">À LA UNE</span>
-          <h2>Les actualités de la ville</h2>
+          <p class="eyebrow">À NOTER DANS VOTRE AGENDA</p>
+          <h2>Les prochains rendez-vous</h2>
         </div>
-        <a href="https://bois-colombes.fr/" class="text-link">
+
+        <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
+          Agenda officiel →
+        </a>
+      </div>
+
+      <p class="agenda-warning">
+        Sélection d'événements annoncés par la Ville.
+        Vérifiez les informations pratiques sur le site officiel
+        avant de vous déplacer.
+      </p>
+
+      <div class="events-grid">
+
+        <article class="event-card">
+          <div class="event-date">
+            <strong>15</strong>
+            <span>DÉC. 2026</span>
+          </div>
+          <div class="event-content">
+            <span class="event-category">VIE MUNICIPALE</span>
+            <h3>Conseil municipal</h3>
+            <p>Mardi 15 décembre à 20 h.</p>
+            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">
+            <strong>19</strong>
+            <span>DÉC. 2026</span>
+          </div>
+          <div class="event-content">
+            <span class="event-category">ENVIRONNEMENT</span>
+            <h3>Déchèterie mobile</h3>
+            <p>Place de la Renaissance, de 8 h 30 à 12 h 30.</p>
+            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">
+            <strong>27</strong>
+            <span>DÉC. 2026</span>
+          </div>
+          <div class="event-content">
+            <span class="event-category">SOLIDARITÉ</span>
+            <h3>Don du sang</h3>
+            <p>Dimanche 27 décembre, de 9 h à 14 h.</p>
+            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card event-photo">
+          <img
+            src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_005.jpg"
+            alt="Commerçants de la halle du marché de Bois-Colombes"
+          >
+          <div class="event-content">
+            <span class="event-category">SPECTACLE</span>
+            <h3>Concert : Emily Loizeau</h3>
+            <p>Vendredi 8 janvier 2027 à 20 h 30.</p>
+            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">
+            <strong>19</strong>
+            <span>MAI 2027</span>
+          </div>
+          <div class="event-content">
+            <span class="event-category">NATURE</span>
+            <h3>Fête de la nature</h3>
+            <p>Mercredi 19 mai au parc des Bruyères.</p>
+            <a href="https://bois-colombes.fr/ville-attractive/sortir-en-ville/les-animations-en-ville/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card event-photo">
+          <img
+            src="https://bois-colombes.fr/wp-content/uploads/2026/06/2026_06_12_Forum_20_juin_008.jpg"
+            alt="Animations et stands au parc des Bruyères"
+          >
+          <div class="event-content">
+            <span class="event-category">VIE LOCALE</span>
+            <h3>Fête de la ville</h3>
+            <p>29 et 30 mai 2027, place de la République.</p>
+            <a href="https://bois-colombes.fr/ville-attractive/sortir-en-ville/les-animations-en-ville/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">
+            <strong>19</strong>
+            <span>JUIN 2027</span>
+          </div>
+          <div class="event-content">
+            <span class="event-category">ASSOCIATIONS</span>
+            <h3>Forum des associations</h3>
+            <p>Samedi 19 juin au parc des Bruyères.</p>
+            <a href="https://bois-colombes.fr/ville-attractive/sortir-en-ville/les-animations-en-ville/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-date">
+            <strong>13</strong>
+            <span>JUIL. 2027</span>
+          </div>
+          <div class="event-content">
+            <span class="event-category">FÊTE NATIONALE</span>
+            <h3>Bal du 13 juillet</h3>
+            <p>Place de la Renaissance et parc des Bruyères.</p>
+            <a href="https://bois-colombes.fr/ville-attractive/sortir-en-ville/les-animations-en-ville/">
+              Informations officielles →
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="source-note">
+        Événements et dates issus des publications de la Ville de Bois-Colombes.
+      </p>
+
+    </section>
+
+    <!-- PHOTOS RÉELLES DE LA VILLE -->
+
+    <section class="gallery-section" id="actualites">
+
+      <div class="gallery-intro">
+        <p class="eyebrow">BOIS-COLOMBES EN IMAGES</p>
+        <h2>Des lieux qui font la vie de la ville.</h2>
+        <p>
+          Découvrez quelques lieux emblématiques de Bois-Colombes
+          à travers des photographies publiées par la Ville.
+        </p>
+        <a class="button button-gold" href="https://bois-colombes.fr/">
           Toutes les actualités →
         </a>
       </div>
 
-      <div class="news-grid">
-        <article class="news-card">
-          <div class="news-image news-image-one"></div>
-          <div class="news-content">
-            <span class="news-tag">VIE MUNICIPALE</span>
-            <h3>Les informations de votre mairie</h3>
-            <p>Retrouvez les informations et les annonces municipales.</p>
-            <a href="https://bois-colombes.fr/">En savoir plus →</a>
-          </div>
-        </article>
+      <figure>
+        <img
+          src="https://bois-colombes.fr/wp-content/uploads/2021/06/20160825_123700-420x236.jpeg"
+          alt="Hôtel de ville de Bois-Colombes"
+        >
+        <figcaption>Hôtel de ville · Place de la République</figcaption>
+      </figure>
 
-        <article class="news-card">
-          <div class="news-image news-image-two"></div>
-          <div class="news-content">
-            <span class="news-tag">VIE LOCALE</span>
-            <h3>La vie dans vos quartiers</h3>
-            <p>Découvrez les initiatives et les projets locaux.</p>
-            <a href="https://bois-colombes.fr/">En savoir plus →</a>
-          </div>
-        </article>
+      <figure>
+        <img
+          src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_003.jpg"
+          alt="Nouvelle halle du marché"
+        >
+        <figcaption>La nouvelle halle du marché</figcaption>
+      </figure>
 
-        <article class="news-card">
-          <div class="news-image news-image-three"></div>
-          <div class="news-content">
-            <span class="news-tag">CULTURE</span>
-            <h3>La culture au cœur de la ville</h3>
-            <p>Découvrez les activités culturelles et les rendez-vous.</p>
-            <a href="https://bois-colombes.fr/">En savoir plus →</a>
-          </div>
-        </article>
-      </div>
     </section>
 
-    <!-- AGENDA -->
-    <section class="agenda-section" id="agenda">
-      <div class="agenda-intro">
-        <span class="eyebrow">À VOS AGENDAS</span>
-        <h2>La ville en mouvement.</h2>
-        <p>
-          Retrouvez les événements, les activités et les rendez-vous
-          proposés à Bois-Colombes.
-        </p>
-        <a href="https://bois-colombes.fr/" class="btn btn-light">
-          Consulter l'agenda
-        </a>
-      </div>
+    <!-- CONTACT MAIRIE -->
 
-      <div class="agenda-card">
-        <span class="agenda-number">01</span>
-        <div>
-          <span class="news-tag">AGENDA MUNICIPAL</span>
-          <h3>Les prochains rendez-vous</h3>
-          <p>Consultez les dates et les lieux sur le site officiel.</p>
-          <a href="https://bois-colombes.fr/">Voir les informations →</a>
-        </div>
-      </div>
-    </section>
+    <section class="contact-section" id="contact">
 
-    <!-- CONTACT -->
-    <section class="section contact-section" id="contact">
       <div>
-        <span class="eyebrow">RESTONS EN CONTACT</span>
-        <h2>La mairie à votre écoute.</h2>
-        <p>Retrouvez les coordonnées et les horaires des services municipaux.</p>
+        <p class="eyebrow">UNE QUESTION ?</p>
+        <h2>La mairie vous accueille.</h2>
+        <p>
+          Hôtel de ville<br>
+          15 rue Charles-Duflos<br>
+          92270 Bois-Colombes
+        </p>
       </div>
 
       <div class="contact-card">
-        <h3>Hôtel de ville</h3>
-        <p>15 rue Charles-Duflos<br>92277 Bois-Colombes Cedex</p>
-        <a href="tel:0141198300">01 41 19 83 00</a>
-        <p class="contact-hours">Du lundi au vendredi : 8h30–12h et 13h30–17h30.<br>Samedi : 8h30–12h. Vérifiez les éventuelles exceptions.</p>
-        <a href="https://bois-colombes.fr/" class="text-link">
-          Site officiel de la mairie →
+        <a class="phone" href="tel:0141198300">
+          01 41 19 83 00
+        </a>
+
+        <p>
+          Horaires habituels : du lundi au vendredi,
+          8 h 30–12 h et 13 h 30–17 h 30 ;
+          samedi, 8 h 30–12 h.
+          Des exceptions peuvent s'appliquer.
+        </p>
+
+        <a class="button button-dark"
+           href="https://bois-colombes.fr/ville-citoyenne/mairie-et-horaires-douverture/">
+          Horaires et accès →
         </a>
       </div>
+
     </section>
 
   </main>
 
   <!-- PIED DE PAGE -->
+
   <footer class="footer">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <span class="logo-icon">BC</span>
-        <h2>BOIS-COLOMBES</h2>
-        <p>Une ville à vivre.</p>
-      </div>
-
-      <div>
-        <h3>Navigation</h3>
-        <a href="#accueil">Accueil</a>
-        <a href="#ville">Ma ville</a>
-        <a href="#demarches">Mes démarches</a>
-        <a href="#actualites">Actualités</a>
-      </div>
-
-      <div>
-        <h3>Informations</h3>
-        <a href="#agenda">Agenda</a>
-        <a href="#contact">Contact</a>
-        <a href="https://bois-colombes.fr/">Site officiel</a>
-      </div>
+    <div class="footer-logo">
+      <span class="logo-icon">BC</span>
+      <strong>BOIS-COLOMBES</strong>
     </div>
 
-    <div class="footer-bottom">
-      <span>© 2026 — Maquette de site pour Bois-Colombes</span>
-      <span>Projet de refonte non officiel</span>
-    </div>
+    <p>
+      Maquette indépendante de refonte.
+      Ce site n'est pas le site officiel de la mairie.
+    </p>
+
+    <a href="https://bois-colombes.fr/">
+      Site officiel de la Ville →
+    </a>
   </footer>
 
-  <button id="backToTop" class="back-to-top" aria-label="Retour en haut">
+  <button id="backTop" class="back-top" aria-label="Retour en haut">
     ↑
   </button>
 
   <script src="script.js"></script>
+
 </body>
 </html>
