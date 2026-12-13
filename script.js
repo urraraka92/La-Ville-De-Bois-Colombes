@@ -1,27 +1,36 @@
 
 // MENU POUR TELEPHONE
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
+menuButton.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("open");
 
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuButton.textContent = isOpen ? "✕" : "☰";
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
 });
 
 // FERMER LE MENU APRES UN CLIC
 
-document.querySelectorAll(".nav-links a").forEach(link => {
+navigation.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("open");
+
+    menuButton.textContent = "☰";
+
+    menuButton.setAttribute(
+      "aria-expanded",
+      "false"
+    );
   });
 });
 
-// RECHERCHE SUR LA PAGE
+// RECHERCHE DANS LA PAGE
 
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
@@ -30,10 +39,14 @@ const searchMessage = document.getElementById("searchMessage");
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const query = searchInput.value.trim().toLowerCase();
+  const query = searchInput.value
+    .trim()
+    .toLocaleLowerCase("fr");
 
   if (!query) {
-    searchMessage.textContent = "Veuillez saisir un mot à rechercher.";
+    searchMessage.textContent =
+      "Saisissez un mot à rechercher.";
+
     return;
   }
 
@@ -41,37 +54,40 @@ searchForm.addEventListener("submit", (event) => {
     ...document.querySelectorAll("main section")
   ];
 
-  const matchingSection = sections.find(section =>
-    section.innerText.toLowerCase().includes(query)
+  const result = sections.find((section) =>
+    section.innerText
+      .toLocaleLowerCase("fr")
+      .includes(query)
   );
 
-  if (matchingSection) {
-    matchingSection.scrollIntoView({
+  if (result) {
+    result.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
 
-    searchMessage.textContent = "Une rubrique correspondante a été trouvée.";
+    searchMessage.textContent =
+      "Une rubrique correspondante a été trouvée.";
+
   } else {
     searchMessage.textContent =
-      "Aucun résultat sur cette page. Consultez le site officiel de la ville.";
-
+      "Aucun résultat sur cette page. Consultez le site officiel.";
   }
 });
 
 // BOUTON RETOUR EN HAUT
 
-const backToTop = document.getElementById("backToTop");
+const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
-  if (window.scrollY > 400) {
-    backToTop.classList.add("visible");
+  if (window.scrollY > 450) {
+    backTop.classList.add("visible");
   } else {
-    backToTop.classList.remove("visible");
+    backTop.classList.remove("visible");
   }
 });
 
-backToTop.addEventListener("click", () => {
+backTop.addEventListener("click", () => {
   window.scrollTo({
     top: 0,
     behavior: "smooth"
