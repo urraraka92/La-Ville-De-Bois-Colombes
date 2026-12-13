@@ -1,51 +1,79 @@
 
-// =====================================
-// MENU MOBILE
-// =====================================
+// MENU POUR TELEPHONE
 
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#main-nav');
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-if (menuButton && navigation) {
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
 
-  menuButton.addEventListener('click', () => {
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
 
-    const isOpen = navigation.classList.toggle('open');
+// FERMER LE MENU APRES UN CLIC
 
-    menuButton.setAttribute(
-      'aria-expanded',
-      String(isOpen)
-    );
-
-    menuButton.querySelector('span').textContent =
-      isOpen ? '×' : '☰';
-
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
   });
+});
 
-  // Fermeture du menu après un clic sur un lien
+// RECHERCHE SUR LA PAGE
 
-  navigation.querySelectorAll('a').forEach((link) => {
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const searchMessage = document.getElementById("searchMessage");
 
-    link.addEventListener('click', () => {
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-      navigation.classList.remove('open');
+  const query = searchInput.value.trim().toLowerCase();
 
-      menuButton.setAttribute(
-        'aria-expanded',
-        'false'
-      );
+  if (!query) {
+    searchMessage.textContent = "Veuillez saisir un mot à rechercher.";
+    return;
+  }
 
-      menuButton.querySelector('span').textContent = '☰';
+  const sections = [
+    ...document.querySelectorAll("main section")
+  ];
 
+  const matchingSection = sections.find(section =>
+    section.innerText.toLowerCase().includes(query)
+  );
+
+  if (matchingSection) {
+    matchingSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
 
+    searchMessage.textContent = "Une rubrique correspondante a été trouvée.";
+  } else {
+    searchMessage.textContent =
+      "Aucun résultat sur cette page. Consultez le site officiel de la ville.";
+
+  }
+});
+
+// BOUTON RETOUR EN HAUT
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 400) {
+    backToTop.classList.add("visible");
+  } else {
+    backToTop.classList.remove("visible");
+  }
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
-
-}
-
-// =====================================
-// ANNÉE AUTOMATIQUE DU FOOTER
-// =====================================
-
-document.querySelector('#year').textContent =
-  new Date().getFullYear();
+});
