@@ -4,34 +4,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Découvrez Bois-Colombes, ses services, ses projets et son Conseil municipal des jeunes.">
-  <title>Bois-Colombes | Une ville qui avance</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta name="description" content="Découvrez Bois-Colombes, ses services, ses projets et son agenda.">
+  <meta name="theme-color" content="#263d32">
+  <title>Bois-Colombes — Une ville à vivre</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
   <header class="header">
-    <a class="logo" href="#accueil" aria-label="Accueil Bois-Colombes">
+    <a class="logo" href="#accueil" aria-label="Retour à l'accueil">
       <span class="logo-symbol">BC</span>
       <span class="logo-text">
         <strong>BOIS-COLOMBES</strong>
-        <small>Une ville qui avance</small>
+        <small>Une ville à vivre</small>
       </span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Ouvrir le menu" aria-expanded="false"
+      aria-controls="navigation">
       <span></span><span></span><span></span>
     </button>
 
     <nav class="navigation" id="navigation">
-      <a href="#services">Mes démarches</a>
+      <a href="#services">Services</a>
       <a href="#cmj">Le CMJ</a>
-      <a href="#projets">Les projets</a>
+      <a href="#projets">Projets</a>
       <a href="#agenda">Agenda</a>
       <a href="#actualites">Actualités</a>
       <a href="#contact" class="nav-contact">Contact</a>
@@ -45,38 +50,51 @@
       <div class="hero-overlay"></div>
 
       <div class="hero-content">
-        <span class="eyebrow hero-eyebrow">VILLE DE BOIS-COLOMBES</span>
-        <h1>Construisons<br>la ville de demain.</h1>
+        <span class="eyebrow">VILLE DE BOIS-COLOMBES</span>
+        <h1>Une ville vivante.<br>Un avenir commun.</h1>
         <p>
-          Une ville vivante, solidaire et engagée,
-          où chacun peut participer à la vie locale.
+          Découvrez les initiatives, les projets et les rendez-vous
+          qui font vivre Bois-Colombes au quotidien.
         </p>
+
         <div class="hero-buttons">
-          <a href="#projets" class="button button-light">Découvrir les projets</a>
-          <a href="#cmj" class="button button-outline">Découvrir le CMJ</a>
+          <a href="#projets" class="button button-light">
+            Découvrir la ville <span>↗</span>
+          </a>
+          <a href="#agenda" class="button button-outline">
+            Voir l'agenda
+          </a>
         </div>
       </div>
 
       <div class="hero-note">
-        <span>01</span>
-        <span>Bois-Colombes, aujourd'hui et demain</span>
+        <span class="hero-note-line"></span>
+        <span>BOIS-COLOMBES · HAUTS-DE-SEINE</span>
       </div>
+
+      <a href="#intro" class="hero-scroll" aria-label="Défiler vers la suite">
+        <span>Défiler</span>
+        <span class="scroll-line"></span>
+      </a>
     </section>
 
     <!-- INTRODUCTION -->
-    <section class="intro section-padding">
+    <section class="intro section-padding" id="intro">
       <div class="intro-label">
         <span class="section-number">01 / LA VILLE</span>
+        <span class="intro-decoration">BC.</span>
       </div>
 
       <div class="intro-content">
+        <p class="overline">UN TERRITOIRE EN MOUVEMENT</p>
         <h2>Une ville à vivre,<br><em>un avenir à imaginer.</em></h2>
-        <p>
+        <p class="body-copy">
           Bois-Colombes évolue au fil des années. Aménagements urbains,
           initiatives citoyennes, culture, sport et solidarité participent
           à construire une ville agréable pour toutes les générations.
         </p>
-        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener" class="text-link">
+        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener"
+          class="text-link">
           Visiter le site officiel <span>↗</span>
         </a>
       </div>
@@ -87,14 +105,18 @@
       <div class="section-heading">
         <div>
           <span class="section-number">02 / AU QUOTIDIEN</span>
-          <h2>Vos services<br><em>en un clic.</em></h2>
+          <h2>Les services<br><em>à portée de main.</em></h2>
         </div>
-        <p>Retrouvez les informations utiles pour vos démarches et votre vie quotidienne.</p>
+        <p>
+          Retrouvez les informations utiles pour vos démarches
+          et votre vie quotidienne.
+        </p>
       </div>
 
       <div class="services-grid">
         <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
           <span class="service-icon">⌂</span>
+          <span class="service-index">01</span>
           <h3>Famille et enfance</h3>
           <p>Écoles, petite enfance et activités pour les familles.</p>
           <span class="card-arrow">↗</span>
@@ -102,6 +124,7 @@
 
         <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
           <span class="service-icon">▤</span>
+          <span class="service-index">02</span>
           <h3>Démarches administratives</h3>
           <p>Informations pratiques et services municipaux.</p>
           <span class="card-arrow">↗</span>
@@ -109,6 +132,7 @@
 
         <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
           <span class="service-icon">♧</span>
+          <span class="service-index">03</span>
           <h3>Environnement</h3>
           <p>Cadre de vie, propreté et développement durable.</p>
           <span class="card-arrow">↗</span>
@@ -116,6 +140,7 @@
 
         <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
           <span class="service-icon">◎</span>
+          <span class="service-index">04</span>
           <h3>Sport et culture</h3>
           <p>Activités, équipements et événements de la ville.</p>
           <span class="card-arrow">↗</span>
@@ -127,22 +152,24 @@
     <section class="cmj-section section-padding" id="cmj">
       <div class="cmj-visual">
         <div class="cmj-visual-content">
-          <span class="cmj-sticker">2026 — 2028</span>
+          <span class="cmj-sticker">MANDAT 2026 — 2028</span>
           <span class="cmj-big-text">JEUNES<br>ET<br>CITOYENS</span>
           <span class="cmj-bottom-text">La jeunesse participe à la ville.</span>
         </div>
+        <span class="cmj-side-note">PARTICIPATION · INITIATIVES · CITOYENNETÉ</span>
       </div>
 
       <div class="cmj-content">
         <span class="section-number">03 / PARTICIPATION CITOYENNE</span>
+        <p class="overline">FAIRE ENTENDRE SA VOIX</p>
         <h2>La parole<br>est aux <em>jeunes.</em></h2>
 
-        <p>
+        <p class="body-copy">
           Le Conseil municipal des jeunes permet aux collégiens et aux
           élèves de seconde de participer à la vie de Bois-Colombes.
         </p>
 
-        <p>
+        <p class="body-copy">
           Les jeunes élus peuvent proposer des idées, imaginer des projets
           d'intérêt général et contribuer à améliorer le quotidien des habitants.
         </p>
@@ -153,8 +180,8 @@
         </div>
 
         <a class="button button-dark"
-           href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/"
-           target="_blank" rel="noopener">
+          href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/"
+          target="_blank" rel="noopener">
           Découvrir le CMJ <span>↗</span>
         </a>
       </div>
@@ -168,8 +195,8 @@
           <h2>Les projets<br><em>de demain.</em></h2>
         </div>
         <p>
-          La ville évolue avec des projets d'aménagement, de mobilité
-          et de nouveaux équipements.
+          Mobilité, aménagements et équipements : découvrez
+          les projets qui accompagnent l'évolution de la ville.
         </p>
       </div>
 
@@ -177,11 +204,12 @@
 
         <article class="project-card project-large">
           <div class="project-illustration project-transport">
-            <span>2032</span>
-            <div class="illustration-symbol">↗</div>
+            <span class="project-year">HORIZON 2032</span>
+            <span class="illustration-symbol">↗</span>
+            <span class="project-art-label">MOBILITÉ</span>
           </div>
           <div class="project-info">
-            <span class="project-category">MOBILITÉ</span>
+            <span class="project-category">01 — MOBILITÉ</span>
             <h3>La future ligne 15</h3>
             <p>
               Le projet du Grand Paris Express prévoit une nouvelle
@@ -189,7 +217,7 @@
               L'horizon annoncé est 2032.
             </p>
             <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/"
-               target="_blank" rel="noopener" class="text-link">
+              target="_blank" rel="noopener" class="text-link">
               En savoir plus <span>↗</span>
             </a>
           </div>
@@ -198,16 +226,17 @@
         <article class="project-card">
           <div class="project-illustration project-urban">
             <span class="illustration-symbol">⌂</span>
+            <span class="project-art-label">CENTRE-VILLE</span>
           </div>
           <div class="project-info">
-            <span class="project-category">AMÉNAGEMENT</span>
+            <span class="project-category">02 — AMÉNAGEMENT</span>
             <h3>Le centre-ville</h3>
             <p>
-              Des réflexions et aménagements pour améliorer
+              Des aménagements et réflexions pour améliorer
               les espaces publics et les déplacements.
             </p>
             <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/"
-               target="_blank" rel="noopener" class="text-link">
+              target="_blank" rel="noopener" class="text-link">
               En savoir plus <span>↗</span>
             </a>
           </div>
@@ -216,9 +245,10 @@
         <article class="project-card">
           <div class="project-illustration project-school">
             <span class="illustration-symbol">✎</span>
+            <span class="project-art-label">ÉQUIPEMENTS PUBLICS</span>
           </div>
           <div class="project-info">
-            <span class="project-category">ÉQUIPEMENTS PUBLICS</span>
+            <span class="project-category">03 — ÉQUIPEMENTS</span>
             <h3>L'îlot Paul-Bert</h3>
             <p>
               Un projet portant notamment sur le groupe scolaire
@@ -226,7 +256,7 @@
               reste susceptible d'évoluer.
             </p>
             <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/ilot-paul-bert/"
-               target="_blank" rel="noopener" class="text-link">
+              target="_blank" rel="noopener" class="text-link">
               En savoir plus <span>↗</span>
             </a>
           </div>
@@ -235,16 +265,17 @@
         <article class="project-card">
           <div class="project-illustration project-nature">
             <span class="illustration-symbol">♧</span>
+            <span class="project-art-label">CADRE DE VIE</span>
           </div>
           <div class="project-info">
-            <span class="project-category">CADRE DE VIE</span>
+            <span class="project-category">04 — ENVIRONNEMENT</span>
             <h3>Les espaces verts</h3>
             <p>
               La valorisation des espaces verts et des lieux
               de promenade participe à la qualité de vie.
             </p>
-            <a href="https://bois-colombes.fr/"
-               target="_blank" rel="noopener" class="text-link">
+            <a href="https://bois-colombes.fr/" target="_blank" rel="noopener"
+              class="text-link">
               Site de la ville <span>↗</span>
             </a>
           </div>
@@ -253,70 +284,122 @@
       </div>
     </section>
 
-    <!-- AGENDA -->
+    <!-- AGENDA INTERACTIF -->
     <section class="agenda-section section-padding" id="agenda">
       <div class="section-heading">
         <div>
           <span class="section-number">05 / SORTIR ET PARTICIPER</span>
-          <h2>La ville<br><em>en mouvement.</em></h2>
+          <h2>L'agenda<br><em>de la ville.</em></h2>
         </div>
-        <p>Conseils, spectacles, rencontres et événements : retrouvez les rendez-vous de la ville.</p>
+        <p>
+          Retrouvez les prochains rendez-vous de Bois-Colombes.
+          Choisissez un mois, une catégorie ou une date.
+        </p>
       </div>
 
-      <div class="agenda-content">
-        <div class="agenda-message">
-          <span class="agenda-symbol">✳</span>
-          <h3>Que se passe-t-il<br>à Bois-Colombes ?</h3>
-          <p>Consultez l'agenda officiel pour connaître les prochains rendez-vous.</p>
-          <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/"
-             target="_blank" rel="noopener" class="button button-dark">
-            Voir tout l'agenda <span>↗</span>
+      <div class="agenda-panel">
+
+        <div class="agenda-topbar">
+          <div class="agenda-intro">
+            <span class="agenda-live-dot"></span>
+            <span>LES RENDEZ-VOUS MUNICIPAUX</span>
+          </div>
+          <a class="agenda-official-link"
+            href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/"
+            target="_blank" rel="noopener">
+            Agenda officiel ↗
           </a>
         </div>
 
-        <div class="agenda-side">
-          <div class="agenda-line">
-            <span class="agenda-index">01</span>
-            <div>
-              <strong>Conseils municipaux</strong>
-              <p>Suivre les décisions et les débats de la commune.</p>
+        <div class="agenda-layout">
+
+          <!-- CALENDRIER -->
+          <div class="calendar-column">
+            <div class="calendar-header">
+              <div>
+                <span class="calendar-caption">CALENDRIER</span>
+                <h3 id="calendarMonth">Décembre 2026</h3>
+              </div>
+
+              <div class="calendar-controls">
+                <button id="prevMonth" class="calendar-nav"
+                  aria-label="Mois précédent">←</button>
+                <button id="nextMonth" class="calendar-nav"
+                  aria-label="Mois suivant">→</button>
+              </div>
             </div>
-            <span>↗</span>
+
+            <div class="calendar-weekdays">
+              <span>L</span><span>M</span><span>M</span>
+              <span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+
+            <div class="calendar-days" id="calendarDays">
+              <!-- Généré par JavaScript -->
+            </div>
+
+            <div class="calendar-legend">
+              <span class="legend-dot"></span>
+              <span>Jour avec événement</span>
+            </div>
           </div>
 
-          <div class="agenda-line">
-            <span class="agenda-index">02</span>
-            <div>
-              <strong>Culture et spectacles</strong>
-              <p>Découvrir les rendez-vous culturels.</p>
+          <!-- LISTE DES ÉVÉNEMENTS -->
+          <div class="events-column">
+            <div class="events-heading">
+              <div>
+                <span class="calendar-caption">À NE PAS MANQUER</span>
+                <h3 id="eventsTitle">Les rendez-vous</h3>
+              </div>
+              <span class="events-count" id="eventsCount">0</span>
             </div>
-            <span>↗</span>
+
+            <div class="agenda-filters" role="group" aria-label="Filtrer les événements">
+              <button class="filter-button active" data-filter="all" aria-pressed="true">Tout</button>
+              <button class="filter-button" data-filter="municipal" aria-pressed="false">Vie municipale</button>
+              <button class="filter-button" data-filter="pratique" aria-pressed="false">Pratique</button>
+              <button class="filter-button" data-filter="culture" aria-pressed="false">Culture</button>
+            </div>
+
+            <div class="events-list" id="eventsList" aria-live="polite">
+              <!-- Généré par JavaScript -->
+            </div>
+
+            <button id="clearDate" class="clear-date" hidden>
+              Afficher tous les événements du mois
+            </button>
           </div>
 
-          <div class="agenda-line">
-            <span class="agenda-index">03</span>
-            <div>
-              <strong>Événements de la ville</strong>
-              <p>Participer aux temps forts de la commune.</p>
-            </div>
-            <span>↗</span>
-          </div>
+        </div>
+
+        <div class="agenda-footer">
+          <p>
+            Les informations peuvent évoluer. Vérifiez les détails
+            auprès de la Ville avant de vous déplacer.
+          </p>
+          <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/"
+            target="_blank" rel="noopener">
+            Consulter les informations officielles <span>↗</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ACTUALITES -->
+    <!-- ACTUALITÉS -->
     <section class="news-section section-padding" id="actualites">
       <div class="section-heading">
         <div>
           <span class="section-number">06 / RESTER INFORMÉ</span>
           <h2>Les dernières<br><em>actualités.</em></h2>
         </div>
-        <p>Retrouvez les informations et les nouveautés publiées par la municipalité.</p>
+        <p>
+          Retrouvez les informations et les nouveautés publiées
+          par la municipalité.
+        </p>
       </div>
 
       <div class="news-card">
-        <div class="news-icon">✦</div>
+        <div class="news-icon">✳</div>
         <div class="news-text">
           <span class="project-category">INFORMATIONS MUNICIPALES</span>
           <h3>Tout savoir sur la vie de Bois-Colombes</h3>
@@ -325,7 +408,8 @@
             pratiques directement sur le site officiel.
           </p>
         </div>
-        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener" class="news-arrow">↗</a>
+        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener"
+          class="news-arrow" aria-label="Lire les actualités">↗</a>
       </div>
     </section>
 
@@ -333,9 +417,14 @@
     <section class="contact-section section-padding" id="contact">
       <div class="contact-main">
         <span class="section-number">07 / NOUS CONTACTER</span>
+        <p class="overline">RESTONS EN CONTACT</p>
         <h2>Une question ?<br><em>Parlons-en.</em></h2>
-        <p>La mairie vous accueille et vous accompagne dans vos démarches.</p>
-        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener" class="button button-light">
+        <p>
+          La mairie vous accueille et vous accompagne
+          dans vos démarches.
+        </p>
+        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener"
+          class="button button-light">
           Site officiel <span>↗</span>
         </a>
       </div>
@@ -358,18 +447,16 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <a class="logo footer-logo" href="#accueil">
       <span class="logo-symbol">BC</span>
       <span class="logo-text">
         <strong>BOIS-COLOMBES</strong>
-        <small>Une ville qui avance</small>
+        <small>Une ville à vivre</small>
       </span>
     </a>
 
     <p>Projet de refonte graphique indépendant, non officiel.</p>
-
     <a href="#accueil" class="back-top">Retour en haut ↑</a>
   </footer>
 
