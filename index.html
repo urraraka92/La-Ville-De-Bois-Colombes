@@ -1,401 +1,140 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Services, actualités et événements de Bois-Colombes.">
-  <title>Bois-Colombes — Une ville à vivre</title>
+<!-- CONSEIL MUNICIPAL DES JEUNES -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<section class="cmj-section" id="cmj">
 
-  <link rel="stylesheet" href="style.css">
-</head>
+  <div class="cmj-content">
+    <p class="eyebrow">LA JEUNESSE PREND LA PAROLE</p>
 
-<body>
+    <h2>Le Conseil municipal des jeunes</h2>
 
-  <div class="topbar">
-    <span>VILLE DE BOIS-COLOMBES</span>
-    <span>HAUTS-DE-SEINE · 92270</span>
-    <a href="https://bois-colombes.fr/ville-citoyenne/mairie-et-horaires-douverture/">
-      Horaires de la mairie ↗
+    <p>
+      À Bois-Colombes, les jeunes ont aussi leur place
+      dans la vie citoyenne !
+    </p>
+
+    <p>
+      Le CMJ permet aux collégiens et aux élèves de seconde
+      de proposer des idées, de réfléchir à des initiatives
+      et de participer à des projets utiles à toute la ville.
+    </p>
+
+    <div class="cmj-highlight">
+      <strong>Mandat 2026-2028</strong>
+      <span>Une nouvelle équipe de jeunes élus pour faire
+      entendre les idées de la jeunesse.</span>
+    </div>
+
+    <a class="button button-dark"
+      href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/">
+      Découvrir le CMJ →
+    </a>
+
+    <p class="cmj-contact">
+      Une question ? Contacte la Structure Information Jeunesse :
+      <a href="mailto:cmj@bois-colombes.com">
+        cmj@bois-colombes.com
+      </a>
+    </p>
+  </div>
+
+  <div class="cmj-visual">
+    <span class="cmj-number">2026—2028</span>
+    <h3>Les jeunes font bouger leur ville.</h3>
+    <p>
+      S'exprimer, proposer, participer et construire
+      des idées pour Bois-Colombes.
+    </p>
+    <a href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/">
+      En savoir plus sur le conseil →
     </a>
   </div>
 
-  <header class="header">
-    <a href="#accueil" class="logo">
-      <span class="logo-icon">BC</span>
-      <span>BOIS-COLOMBES
-        <small>UNE VILLE À VIVRE</small>
-      </span>
-    </a>
+</section>
 
-    <button class="menu-button" id="menuButton"
-      aria-label="Ouvrir le menu" aria-expanded="false">
-      ☰
-    </button>
 
-    <nav class="navigation" id="navigation">
-      <a href="#ville">La ville</a>
-      <a href="#services">Mes démarches</a>
-      <a href="#agenda">Agenda</a>
-      <a href="#actualites">Actualités</a>
-      <a href="#contact" class="nav-button">Contacter la mairie</a>
-    </nav>
-  </header>
+<!-- LES GRANDS PROJETS DE LA VILLE -->
 
-  <main>
+<section class="section projects-section" id="projets">
 
-    <!-- ACCUEIL -->
-    <section class="hero" id="accueil">
-
-      <img
-        class="hero-image"
-        src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_003.jpg"
-        alt="Nouvelle halle du marché de Bois-Colombes"
-      >
-
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content">
-        <p class="eyebrow">BIENVENUE À BOIS-COLOMBES</p>
-
-        <h1>
-          Une ville à vivre,
-          <em>à chaque saison.</em>
-        </h1>
-
-        <p>
-          Retrouvez les services municipaux, les actualités,
-          les événements et toutes les informations utiles
-          de votre ville.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#agenda" class="button button-gold">
-            Voir les événements
-          </a>
-
-          <a href="#ville" class="button button-outline">
-            Découvrir la ville
-          </a>
-        </div>
-      </div>
-
-      <span class="hero-caption">
-        La nouvelle halle du marché · Bois-Colombes
-      </span>
-    </section>
-
-    <!-- RECHERCHE -->
-    <section class="search-section">
-      <div>
-        <p class="eyebrow">VOS SERVICES</p>
-        <h2>Comment pouvons-nous vous aider ?</h2>
-      </div>
-
-      <form id="searchForm" class="search-form">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Rechercher une information..."
-          aria-label="Rechercher"
-        >
-        <button type="submit">Rechercher →</button>
-      </form>
-
-      <p id="searchMessage" aria-live="polite"></p>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section" id="services">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">LE QUOTIDIEN</p>
-          <h2>Les services de votre ville</h2>
-        </div>
-
-        <a href="https://bois-colombes.fr/">
-          Tous les services ↗
-        </a>
-      </div>
-
-      <div class="services-grid">
-
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span>01</span>
-          <h3>Démarches administratives</h3>
-          <p>État civil, pièces d'identité et formalités.</p>
-          <b>En savoir plus →</b>
-        </a>
-
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span>02</span>
-          <h3>Enfance et famille</h3>
-          <p>Écoles, inscriptions et activités.</p>
-          <b>En savoir plus →</b>
-        </a>
-
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span>03</span>
-          <h3>Culture et sport</h3>
-          <p>Équipements, spectacles et loisirs.</p>
-          <b>En savoir plus →</b>
-        </a>
-
-        <a class="service-card" href="https://bois-colombes.fr/">
-          <span>04</span>
-          <h3>Environnement</h3>
-          <p>Propreté, espaces verts et cadre de vie.</p>
-          <b>En savoir plus →</b>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- LA VILLE ET LE MARCHÉ -->
-    <section class="city-section" id="ville">
-
-      <div class="city-image">
-        <img
-          src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_003.jpg"
-          alt="Nouvelle halle du marché du centre de Bois-Colombes"
-        >
-        <small>Photo : Photocolor – Richard Loret</small>
-      </div>
-
-      <div class="city-content">
-        <p class="eyebrow">LE CENTRE-VILLE</p>
-
-        <h2>Le marché du centre retrouve sa halle.</h2>
-
-        <p>
-          Inaugurée en novembre 2026, la nouvelle halle du marché
-          du centre permet de préserver la vie commerçante
-          au cœur de Bois-Colombes.
-        </p>
-
-        <a class="button button-dark"
-          href="https://bois-colombes.fr/economie/photos-la-nouvelle-halle-du-marche-du-centre-officiellement-inauguree/">
-          Voir le reportage photo →
-        </a>
-      </div>
-
-    </section>
-
-    <!-- AGENDA -->
-    <section class="section agenda-section" id="agenda">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">À NOTER DANS VOTRE AGENDA</p>
-          <h2>Les prochains rendez-vous</h2>
-        </div>
-
-        <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
-          Agenda officiel →
-        </a>
-      </div>
-
-      <p class="agenda-warning">
-        Sélection d'événements annoncés par la Ville.
-        Vérifiez les informations pratiques sur le site officiel
-        avant de vous déplacer.
-      </p>
-
-      <div class="events-grid">
-
-        <article class="event-card">
-          <div class="event-date">
-            <strong>15</strong>
-            <span>DÉC. 2026</span>
-          </div>
-          <div class="event-content">
-            <span class="event-category">VIE MUNICIPALE</span>
-            <h3>Conseil municipal</h3>
-            <p>Mardi 15 décembre à 20 h.</p>
-            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
-              Informations officielles →
-            </a>
-          </div>
-        </article>
-
-        <article class="event-card">
-          <div class="event-date">
-            <strong>19</strong>
-            <span>DÉC. 2026</span>
-          </div>
-          <div class="event-content">
-            <span class="event-category">ENVIRONNEMENT</span>
-            <h3>Déchèterie mobile</h3>
-            <p>Place de la Renaissance, de 8 h 30 à 12 h 30.</p>
-            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
-              Informations officielles →
-            </a>
-          </div>
-        </article>
-
-        <article class="event-card">
-          <div class="event-date">
-            <strong>27</strong>
-            <span>DÉC. 2026</span>
-          </div>
-          <div class="event-content">
-            <span class="event-category">SOLIDARITÉ</span>
-            <h3>Don du sang</h3>
-            <p>Dimanche 27 décembre, de 9 h à 14 h.</p>
-            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
-              Informations officielles →
-            </a>
-          </div>
-        </article>
-
-        <article class="event-card event-photo">
-          <img
-            src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_005.jpg"
-            alt="Photographie de la nouvelle halle du marché"
-          >
-          <div class="event-content">
-            <span class="event-category">SPECTACLE</span>
-            <h3>Concert : Emily Loizeau</h3>
-            <p>Vendredi 8 janvier 2027 à 20 h 30.</p>
-            <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/">
-              Informations officielles →
-            </a>
-          </div>
-        </article>
-
-        <article class="event-card">
-          <div class="event-date">
-            <strong>19</strong>
-            <span>MAI 2027</span>
-          </div>
-          <div class="event-content">
-            <span class="event-category">NATURE</span>
-            <h3>Fête de la nature</h3>
-            <p>Au parc des Bruyères.</p>
-            <a href="https://bois-colombes.fr/ville-attractive/sortir-en-ville/les-animations-en-ville/">
-              Informations officielles →
-            </a>
-          </div>
-        </article>
-
-        <article class="event-card">
-          <div class="event-date">
-            <strong>29</strong>
-            <span>MAI 2027</span>
-          </div>
-          <div class="event-content">
-            <span class="event-category">VIE LOCALE</span>
-            <h3>Fête de la ville</h3>
-            <p>Les 29 et 30 mai, place de la République.</p>
-            <a href="https://bois-colombes.fr/ville-attractive/sortir-en-ville/les-animations-en-ville/">
-              Informations officielles →
-            </a>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="source-note">
-        Événements et dates issus des publications de la Ville de Bois-Colombes.
-      </p>
-
-    </section>
-
-    <!-- GALERIE -->
-    <section class="gallery-section" id="actualites">
-
-      <div class="gallery-intro">
-        <p class="eyebrow">BOIS-COLOMBES EN IMAGES</p>
-        <h2>Des lieux qui font la vie de la ville.</h2>
-        <p>
-          Découvrez quelques photographies publiées par la Ville
-          et consacrées à la vie locale.
-        </p>
-        <a class="button button-gold" href="https://bois-colombes.fr/">
-          Toutes les actualités →
-        </a>
-      </div>
-
-      <figure>
-        <img
-          src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_003.jpg"
-          alt="Nouvelle halle du marché de Bois-Colombes"
-        >
-        <figcaption>La nouvelle halle du marché</figcaption>
-      </figure>
-
-      <figure>
-        <img
-          src="https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_005.jpg"
-          alt="Autre vue de la nouvelle halle du marché"
-        >
-        <figcaption>La vie commerçante du centre-ville</figcaption>
-      </figure>
-
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
-
-      <div>
-        <p class="eyebrow">UNE QUESTION ?</p>
-        <h2>La mairie vous accueille.</h2>
-        <p>
-          Hôtel de ville<br>
-          15 rue Charles-Duflos<br>
-          92270 Bois-Colombes
-        </p>
-      </div>
-
-      <div class="contact-card">
-        <a class="phone" href="tel:0141198300">
-          01 41 19 83 00
-        </a>
-
-        <p>
-          Horaires habituels : du lundi au vendredi,
-          8 h 30–12 h et 13 h 30–17 h 30 ;
-          samedi, 8 h 30–12 h.
-          Des exceptions peuvent s'appliquer.
-        </p>
-
-        <a class="button button-dark"
-          href="https://bois-colombes.fr/ville-citoyenne/mairie-et-horaires-douverture/">
-          Horaires et accès →
-        </a>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- PIED DE PAGE -->
-  <footer class="footer">
-    <div class="footer-logo">
-      <span class="logo-icon">BC</span>
-      <strong>BOIS-COLOMBES</strong>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">BOIS-COLOMBES DEMAIN</p>
+      <h2>Les projets qui préparent l'avenir</h2>
     </div>
 
-    <p>
-      Maquette indépendante de refonte.
-      Ce site n'est pas le site officiel de la mairie.
-    </p>
+    <span class="project-label">PERSPECTIVES</span>
+  </div>
 
-    <a href="https://bois-colombes.fr/">
-      Site officiel de la Ville →
-    </a>
-  </footer>
+  <p class="projects-intro">
+    Nouveaux équipements, espaces publics rénovés,
+    transports et services : Bois-Colombes poursuit
+    sa transformation.
+  </p>
 
-  <button id="backTop" class="back-top" aria-label="Retour en haut">
-    ↑
-  </button>
+  <div class="projects-grid">
 
-  <script src="script.js"></script>
+    <article class="project-card">
+      <span class="project-icon">🚇</span>
+      <span class="project-category">TRANSPORTS</span>
+      <h3>La future gare du Grand Paris Express</h3>
+      <p>
+        La future gare de la ligne 15 Ouest doit améliorer
+        les connexions de Bois-Colombes avec la métropole.
+        Sa mise en service est annoncée à l'horizon 2032.
+      </p>
+      <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/">
+        Suivre le projet →
+      </a>
+    </article>
 
-</body>
-</html>
+    <article class="project-card">
+      <span class="project-icon">🏫</span>
+      <span class="project-category">ÉCOLES ET SERVICES PUBLICS</span>
+      <h3>L'avenir de l'îlot Paul-Bert</h3>
+      <p>
+        Le projet prévoit la réhabilitation du groupe scolaire
+        Paul-Bert, une nouvelle mairie annexe et le réaménagement
+        des rues autour de l'îlot.
+      </p>
+      <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/ilot-paul-bert/">
+        Découvrir le projet →
+      </a>
+    </article>
+
+    <article class="project-card">
+      <span class="project-icon">🌳</span>
+      <span class="project-category">CADRE DE VIE</span>
+      <h3>Le projet Cœur de ville</h3>
+      <p>
+        La Ville travaille sur l'amélioration des espaces publics,
+        des déplacements à pied et à vélo et des liens entre
+        les différents quartiers du centre.
+      </p>
+      <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/">
+        Voir les aménagements →
+      </a>
+    </article>
+
+    <article class="project-card">
+      <span class="project-icon">🎭</span>
+      <span class="project-category">CULTURE ET ANIMATION</span>
+      <h3>Un nouvel espace de convivialité</h3>
+      <p>
+        La transformation de l'ancienne halle du marché
+        en espace de convivialité, de restauration et
+        d'animation est envisagée pour l'automne 2027.
+      </p>
+      <a href="https://bois-colombes.fr/commerces/soiree-des-acteurs-economiques-bois-colombes-confirme-son-dynamisme-et-son-attractivite/">
+        En savoir plus →
+      </a>
+    </article>
+
+  </div>
+
+  <p class="projects-note">
+    Les calendriers et caractéristiques des projets peuvent évoluer.
+    Consultez les publications officielles pour suivre leur avancement.
+  </p>
+
+</section>
