@@ -1,5 +1,5 @@
 
-// MENU POUR TELEPHONE
+/* MENU POUR TELEPHONE */
 
 const menuButton = document.getElementById("menuButton");
 const navigation = document.getElementById("navigation");
@@ -15,7 +15,8 @@ menuButton.addEventListener("click", () => {
   );
 });
 
-// FERMER LE MENU APRES UN CLIC
+
+/* FERMER LE MENU APRES UN CLIC */
 
 navigation.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
@@ -30,7 +31,8 @@ navigation.querySelectorAll("a").forEach((link) => {
   });
 });
 
-// RECHERCHE DANS LA PAGE
+
+/* RECHERCHE DANS LA PAGE */
 
 const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
@@ -75,7 +77,8 @@ searchForm.addEventListener("submit", (event) => {
   }
 });
 
-// BOUTON RETOUR EN HAUT
+
+/* BOUTON RETOUR EN HAUT */
 
 const backTop = document.getElementById("backTop");
 
