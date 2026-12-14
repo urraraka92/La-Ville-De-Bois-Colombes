@@ -1,140 +1,377 @@
 
-<!-- CONSEIL MUNICIPAL DES JEUNES -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez Bois-Colombes, ses services, ses projets et son Conseil municipal des jeunes.">
+  <title>Bois-Colombes | Une ville qui avance</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
 
-<section class="cmj-section" id="cmj">
+<body>
 
-  <div class="cmj-content">
-    <p class="eyebrow">LA JEUNESSE PREND LA PAROLE</p>
-
-    <h2>Le Conseil municipal des jeunes</h2>
-
-    <p>
-      À Bois-Colombes, les jeunes ont aussi leur place
-      dans la vie citoyenne !
-    </p>
-
-    <p>
-      Le CMJ permet aux collégiens et aux élèves de seconde
-      de proposer des idées, de réfléchir à des initiatives
-      et de participer à des projets utiles à toute la ville.
-    </p>
-
-    <div class="cmj-highlight">
-      <strong>Mandat 2026-2028</strong>
-      <span>Une nouvelle équipe de jeunes élus pour faire
-      entendre les idées de la jeunesse.</span>
-    </div>
-
-    <a class="button button-dark"
-      href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/">
-      Découvrir le CMJ →
+  <header class="header">
+    <a class="logo" href="#accueil" aria-label="Accueil Bois-Colombes">
+      <span class="logo-symbol">BC</span>
+      <span class="logo-text">
+        <strong>BOIS-COLOMBES</strong>
+        <small>Une ville qui avance</small>
+      </span>
     </a>
 
-    <p class="cmj-contact">
-      Une question ? Contacte la Structure Information Jeunesse :
-      <a href="mailto:cmj@bois-colombes.com">
-        cmj@bois-colombes.com
-      </a>
-    </p>
-  </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
 
-  <div class="cmj-visual">
-    <span class="cmj-number">2026—2028</span>
-    <h3>Les jeunes font bouger leur ville.</h3>
-    <p>
-      S'exprimer, proposer, participer et construire
-      des idées pour Bois-Colombes.
-    </p>
-    <a href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/">
-      En savoir plus sur le conseil →
+    <nav class="navigation" id="navigation">
+      <a href="#services">Mes démarches</a>
+      <a href="#cmj">Le CMJ</a>
+      <a href="#projets">Les projets</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#actualites">Actualités</a>
+      <a href="#contact" class="nav-contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <span class="eyebrow hero-eyebrow">VILLE DE BOIS-COLOMBES</span>
+        <h1>Construisons<br>la ville de demain.</h1>
+        <p>
+          Une ville vivante, solidaire et engagée,
+          où chacun peut participer à la vie locale.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projets" class="button button-light">Découvrir les projets</a>
+          <a href="#cmj" class="button button-outline">Découvrir le CMJ</a>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        <span>01</span>
+        <span>Bois-Colombes, aujourd'hui et demain</span>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro section-padding">
+      <div class="intro-label">
+        <span class="section-number">01 / LA VILLE</span>
+      </div>
+
+      <div class="intro-content">
+        <h2>Une ville à vivre,<br><em>un avenir à imaginer.</em></h2>
+        <p>
+          Bois-Colombes évolue au fil des années. Aménagements urbains,
+          initiatives citoyennes, culture, sport et solidarité participent
+          à construire une ville agréable pour toutes les générations.
+        </p>
+        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener" class="text-link">
+          Visiter le site officiel <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section-padding" id="services">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">02 / AU QUOTIDIEN</span>
+          <h2>Vos services<br><em>en un clic.</em></h2>
+        </div>
+        <p>Retrouvez les informations utiles pour vos démarches et votre vie quotidienne.</p>
+      </div>
+
+      <div class="services-grid">
+        <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
+          <span class="service-icon">⌂</span>
+          <h3>Famille et enfance</h3>
+          <p>Écoles, petite enfance et activités pour les familles.</p>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
+          <span class="service-icon">▤</span>
+          <h3>Démarches administratives</h3>
+          <p>Informations pratiques et services municipaux.</p>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
+          <span class="service-icon">♧</span>
+          <h3>Environnement</h3>
+          <p>Cadre de vie, propreté et développement durable.</p>
+          <span class="card-arrow">↗</span>
+        </a>
+
+        <a class="service-card" href="https://bois-colombes.fr/" target="_blank" rel="noopener">
+          <span class="service-icon">◎</span>
+          <h3>Sport et culture</h3>
+          <p>Activités, équipements et événements de la ville.</p>
+          <span class="card-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CMJ -->
+    <section class="cmj-section section-padding" id="cmj">
+      <div class="cmj-visual">
+        <div class="cmj-visual-content">
+          <span class="cmj-sticker">2026 — 2028</span>
+          <span class="cmj-big-text">JEUNES<br>ET<br>CITOYENS</span>
+          <span class="cmj-bottom-text">La jeunesse participe à la ville.</span>
+        </div>
+      </div>
+
+      <div class="cmj-content">
+        <span class="section-number">03 / PARTICIPATION CITOYENNE</span>
+        <h2>La parole<br>est aux <em>jeunes.</em></h2>
+
+        <p>
+          Le Conseil municipal des jeunes permet aux collégiens et aux
+          élèves de seconde de participer à la vie de Bois-Colombes.
+        </p>
+
+        <p>
+          Les jeunes élus peuvent proposer des idées, imaginer des projets
+          d'intérêt général et contribuer à améliorer le quotidien des habitants.
+        </p>
+
+        <div class="cmj-highlight">
+          <strong>35 jeunes élus</strong>
+          <span>Un mandat pour apprendre, proposer et agir.</span>
+        </div>
+
+        <a class="button button-dark"
+           href="https://bois-colombes.fr/ville-citoyenne/elus-et-conseil-municipal/le-cmj/"
+           target="_blank" rel="noopener">
+          Découvrir le CMJ <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="projects-section section-padding" id="projets">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">04 / TRANSFORMER LA VILLE</span>
+          <h2>Les projets<br><em>de demain.</em></h2>
+        </div>
+        <p>
+          La ville évolue avec des projets d'aménagement, de mobilité
+          et de nouveaux équipements.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card project-large">
+          <div class="project-illustration project-transport">
+            <span>2032</span>
+            <div class="illustration-symbol">↗</div>
+          </div>
+          <div class="project-info">
+            <span class="project-category">MOBILITÉ</span>
+            <h3>La future ligne 15</h3>
+            <p>
+              Le projet du Grand Paris Express prévoit une nouvelle
+              desserte du territoire avec la ligne 15 Ouest.
+              L'horizon annoncé est 2032.
+            </p>
+            <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/"
+               target="_blank" rel="noopener" class="text-link">
+              En savoir plus <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-illustration project-urban">
+            <span class="illustration-symbol">⌂</span>
+          </div>
+          <div class="project-info">
+            <span class="project-category">AMÉNAGEMENT</span>
+            <h3>Le centre-ville</h3>
+            <p>
+              Des réflexions et aménagements pour améliorer
+              les espaces publics et les déplacements.
+            </p>
+            <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/"
+               target="_blank" rel="noopener" class="text-link">
+              En savoir plus <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-illustration project-school">
+            <span class="illustration-symbol">✎</span>
+          </div>
+          <div class="project-info">
+            <span class="project-category">ÉQUIPEMENTS PUBLICS</span>
+            <h3>L'îlot Paul-Bert</h3>
+            <p>
+              Un projet portant notamment sur le groupe scolaire
+              Paul-Bert et les espaces environnants. Son calendrier
+              reste susceptible d'évoluer.
+            </p>
+            <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/ilot-paul-bert/"
+               target="_blank" rel="noopener" class="text-link">
+              En savoir plus <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-illustration project-nature">
+            <span class="illustration-symbol">♧</span>
+          </div>
+          <div class="project-info">
+            <span class="project-category">CADRE DE VIE</span>
+            <h3>Les espaces verts</h3>
+            <p>
+              La valorisation des espaces verts et des lieux
+              de promenade participe à la qualité de vie.
+            </p>
+            <a href="https://bois-colombes.fr/"
+               target="_blank" rel="noopener" class="text-link">
+              Site de la ville <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="agenda-section section-padding" id="agenda">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">05 / SORTIR ET PARTICIPER</span>
+          <h2>La ville<br><em>en mouvement.</em></h2>
+        </div>
+        <p>Conseils, spectacles, rencontres et événements : retrouvez les rendez-vous de la ville.</p>
+      </div>
+
+      <div class="agenda-content">
+        <div class="agenda-message">
+          <span class="agenda-symbol">✳</span>
+          <h3>Que se passe-t-il<br>à Bois-Colombes ?</h3>
+          <p>Consultez l'agenda officiel pour connaître les prochains rendez-vous.</p>
+          <a href="https://bois-colombes.fr/ville-sportive-et-culturelle/agenda/"
+             target="_blank" rel="noopener" class="button button-dark">
+            Voir tout l'agenda <span>↗</span>
+          </a>
+        </div>
+
+        <div class="agenda-side">
+          <div class="agenda-line">
+            <span class="agenda-index">01</span>
+            <div>
+              <strong>Conseils municipaux</strong>
+              <p>Suivre les décisions et les débats de la commune.</p>
+            </div>
+            <span>↗</span>
+          </div>
+
+          <div class="agenda-line">
+            <span class="agenda-index">02</span>
+            <div>
+              <strong>Culture et spectacles</strong>
+              <p>Découvrir les rendez-vous culturels.</p>
+            </div>
+            <span>↗</span>
+          </div>
+
+          <div class="agenda-line">
+            <span class="agenda-index">03</span>
+            <div>
+              <strong>Événements de la ville</strong>
+              <p>Participer aux temps forts de la commune.</p>
+            </div>
+            <span>↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTUALITES -->
+    <section class="news-section section-padding" id="actualites">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">06 / RESTER INFORMÉ</span>
+          <h2>Les dernières<br><em>actualités.</em></h2>
+        </div>
+        <p>Retrouvez les informations et les nouveautés publiées par la municipalité.</p>
+      </div>
+
+      <div class="news-card">
+        <div class="news-icon">✦</div>
+        <div class="news-text">
+          <span class="project-category">INFORMATIONS MUNICIPALES</span>
+          <h3>Tout savoir sur la vie de Bois-Colombes</h3>
+          <p>
+            Retrouvez les actualités, les annonces et les informations
+            pratiques directement sur le site officiel.
+          </p>
+        </div>
+        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener" class="news-arrow">↗</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section section-padding" id="contact">
+      <div class="contact-main">
+        <span class="section-number">07 / NOUS CONTACTER</span>
+        <h2>Une question ?<br><em>Parlons-en.</em></h2>
+        <p>La mairie vous accueille et vous accompagne dans vos démarches.</p>
+        <a href="https://bois-colombes.fr/" target="_blank" rel="noopener" class="button button-light">
+          Site officiel <span>↗</span>
+        </a>
+      </div>
+
+      <div class="contact-details">
+        <div>
+          <span>ADRESSE</span>
+          <p>15 rue Charles-Duflos<br>92270 Bois-Colombes</p>
+        </div>
+        <div>
+          <span>TÉLÉPHONE</span>
+          <p>01 41 19 83 00</p>
+        </div>
+        <div>
+          <span>CONSEIL MUNICIPAL DES JEUNES</span>
+          <p><a href="mailto:cmj@bois-colombes.com">cmj@bois-colombes.com</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a class="logo footer-logo" href="#accueil">
+      <span class="logo-symbol">BC</span>
+      <span class="logo-text">
+        <strong>BOIS-COLOMBES</strong>
+        <small>Une ville qui avance</small>
+      </span>
     </a>
-  </div>
 
-</section>
+    <p>Projet de refonte graphique indépendant, non officiel.</p>
 
+    <a href="#accueil" class="back-top">Retour en haut ↑</a>
+  </footer>
 
-<!-- LES GRANDS PROJETS DE LA VILLE -->
-
-<section class="section projects-section" id="projets">
-
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">BOIS-COLOMBES DEMAIN</p>
-      <h2>Les projets qui préparent l'avenir</h2>
-    </div>
-
-    <span class="project-label">PERSPECTIVES</span>
-  </div>
-
-  <p class="projects-intro">
-    Nouveaux équipements, espaces publics rénovés,
-    transports et services : Bois-Colombes poursuit
-    sa transformation.
-  </p>
-
-  <div class="projects-grid">
-
-    <article class="project-card">
-      <span class="project-icon">🚇</span>
-      <span class="project-category">TRANSPORTS</span>
-      <h3>La future gare du Grand Paris Express</h3>
-      <p>
-        La future gare de la ligne 15 Ouest doit améliorer
-        les connexions de Bois-Colombes avec la métropole.
-        Sa mise en service est annoncée à l'horizon 2032.
-      </p>
-      <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/">
-        Suivre le projet →
-      </a>
-    </article>
-
-    <article class="project-card">
-      <span class="project-icon">🏫</span>
-      <span class="project-category">ÉCOLES ET SERVICES PUBLICS</span>
-      <h3>L'avenir de l'îlot Paul-Bert</h3>
-      <p>
-        Le projet prévoit la réhabilitation du groupe scolaire
-        Paul-Bert, une nouvelle mairie annexe et le réaménagement
-        des rues autour de l'îlot.
-      </p>
-      <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/ilot-paul-bert/">
-        Découvrir le projet →
-      </a>
-    </article>
-
-    <article class="project-card">
-      <span class="project-icon">🌳</span>
-      <span class="project-category">CADRE DE VIE</span>
-      <h3>Le projet Cœur de ville</h3>
-      <p>
-        La Ville travaille sur l'amélioration des espaces publics,
-        des déplacements à pied et à vélo et des liens entre
-        les différents quartiers du centre.
-      </p>
-      <a href="https://bois-colombes.fr/ville-attractive/le-developpement-urbain/les-amenagements-en-centre-ville/">
-        Voir les aménagements →
-      </a>
-    </article>
-
-    <article class="project-card">
-      <span class="project-icon">🎭</span>
-      <span class="project-category">CULTURE ET ANIMATION</span>
-      <h3>Un nouvel espace de convivialité</h3>
-      <p>
-        La transformation de l'ancienne halle du marché
-        en espace de convivialité, de restauration et
-        d'animation est envisagée pour l'automne 2027.
-      </p>
-      <a href="https://bois-colombes.fr/commerces/soiree-des-acteurs-economiques-bois-colombes-confirme-son-dynamisme-et-son-attractivite/">
-        En savoir plus →
-      </a>
-    </article>
-
-  </div>
-
-  <p class="projects-note">
-    Les calendriers et caractéristiques des projets peuvent évoluer.
-    Consultez les publications officielles pour suivre leur avancement.
-  </p>
-
-</section>
+</body>
+</html>
