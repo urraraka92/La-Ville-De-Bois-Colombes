@@ -1,15 +1,36 @@
 
+/* =========================================
+   BOIS-COLOMBES — IDENTITÉ VISUELLE
+========================================= */
+
 :root {
   --green: #304b3d;
   --green-dark: #20372d;
+  --green-deep: #182b22;
+
   --sage: #dce5d8;
-  --sage-light: #eef2eb;
-  --gold: #c5a66c;
-  --cream: #f7f6f0;
+  --sage-light: #edf1e9;
+
+  --gold: #b99b65;
+  --gold-light: #d7c49c;
+
+  --cream: #f8f7f2;
   --white: #ffffff;
-  --text: #28352e;
-  --muted: #737c74;
+
+  --text: #29372f;
+  --muted: #788078;
+  --border: #e4e6df;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+
+  --shadow: 0 15px 40px rgba(34, 54, 42, 0.08);
+  --radius: 3px;
 }
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
   margin: 0;
@@ -19,13 +40,15 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 95px;
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--sans);
   color: var(--text);
   background: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
@@ -37,34 +60,55 @@ button {
   font: inherit;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--green-dark);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
 .header {
-  min-height: 88px;
-  padding: 15px 7%;
+  width: 100%;
+  min-height: 86px;
+  padding: 15px 8%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 30px;
-  background: var(--cream);
+
+  background: rgba(248, 247, 242, 0.97);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+
+  border-bottom: 1px solid rgba(48, 75, 61, 0.08);
+  backdrop-filter: blur(12px);
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .logo-symbol {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--green);
-  color: var(--green);
+  width: 45px;
+  height: 45px;
   display: grid;
   place-items: center;
-  font-family: "Playfair Display", serif;
+
+  border: 1px solid var(--green);
+  color: var(--green);
+
+  font-family: var(--serif);
   font-size: 19px;
   font-weight: 700;
 }
@@ -72,12 +116,13 @@ button {
 .logo-text {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  letter-spacing: 1.3px;
+  gap: 2px;
+  letter-spacing: 1.4px;
 }
 
 .logo-text strong {
   font-size: 12px;
+  color: var(--green);
 }
 
 .logo-text small {
@@ -93,122 +138,177 @@ button {
 }
 
 .navigation a {
-  font-size: 12px;
+  position: relative;
+  font-size: 11px;
   font-weight: 600;
-  transition: color 0.2s;
+  color: var(--green);
+  transition: color 0.25s;
+}
+
+.navigation a:not(.nav-contact)::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.25s;
+}
+
+.navigation a:not(.nav-contact):hover::after {
+  width: 100%;
 }
 
 .navigation a:hover {
-  color: #a2854f;
+  color: var(--gold);
 }
 
 .navigation .nav-contact {
   background: var(--green);
   color: white;
-  padding: 13px 20px;
+  padding: 13px 21px;
+  transition: 0.25s;
 }
 
 .navigation .nav-contact:hover {
-  background: var(--green-dark);
+  background: var(--gold);
   color: white;
 }
 
 .menu-toggle {
   display: none;
-  border: 0;
-  background: none;
+  border: none;
+  background: transparent;
   cursor: pointer;
 }
 
-.menu-toggle span {
-  display: block;
-  width: 25px;
-  height: 2px;
-  margin: 5px;
-  background: var(--green);
-}
-
-/* ACCUEIL */
+/* =========================================
+   BANNIÈRE D'ACCUEIL
+========================================= */
 
 .hero {
-  min-height: 620px;
-  height: min(760px, 85vh);
   position: relative;
+
+  min-height: 570px;
+  height: 76vh;
+  max-height: 760px;
+
   display: flex;
   align-items: center;
   overflow: hidden;
 
-  /* Photo du marché conservée volontairement */
+  /* Photo originale du marché conservée */
   background-image: url("https://bois-colombes.fr/wp-content/uploads/2026/11/2026_11_10_inauguration-_halle_21_nov_003.jpg");
+
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
 }
+
+/* Voile vert pour rendre la photo moins dominante */
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(24, 43, 34, 0.83),
-    rgba(24, 43, 34, 0.48) 55%,
-    rgba(24, 43, 34, 0.12)
-  );
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(25, 45, 35, 0.84) 0%,
+      rgba(25, 45, 35, 0.62) 45%,
+      rgba(25, 45, 35, 0.24) 100%
+    );
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  color: white;
-  max-width: 720px;
-  padding: 60px 10%;
-}
+  z-index: 2;
 
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: 700;
+  width: 100%;
+  max-width: 780px;
+  padding: 65px 10%;
+  color: white;
 }
 
 .hero-eyebrow {
-  color: #e4d3a9;
-}
-
-h1,
-h2,
-h3 {
-  font-family: "Playfair Display", serif;
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 
 .hero h1 {
-  font-size: clamp(48px, 6.5vw, 82px);
-  line-height: 1.06;
-  margin: 25px 0;
+  margin: 25px 0 22px;
+
+  font-family: var(--serif);
+  font-size: clamp(48px, 6vw, 78px);
   font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
 }
 
 .hero-content p {
-  max-width: 450px;
-  font-size: 16px;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.88);
+  max-width: 430px;
+
+  color: rgba(255, 255, 255, 0.87);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .hero-buttons {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 13px;
   margin-top: 32px;
 }
 
+.hero-note {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  right: 8%;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: white;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.hero-note span:first-child {
+  color: var(--gold-light);
+}
+
+/* =========================================
+   BOUTONS
+========================================= */
+
 .button {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 15px;
-  padding: 15px 23px;
-  font-size: 12px;
+
+  min-height: 48px;
+  padding: 13px 22px;
+
+  font-size: 11px;
   font-weight: 700;
-  transition: 0.25s;
+  letter-spacing: 0.3px;
+
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
 }
 
 .button-light {
@@ -219,11 +319,13 @@ h3 {
 .button-light:hover {
   background: var(--gold);
   color: white;
+  transform: translateY(-2px);
 }
 
 .button-outline {
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.65);
+  background: transparent;
 }
 
 .button-outline:hover {
@@ -241,105 +343,117 @@ h3 {
   transform: translateY(-2px);
 }
 
-.hero-note {
-  position: absolute;
-  z-index: 1;
-  bottom: 30px;
-  right: 7%;
-  color: white;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.hero-note span:first-child {
-  color: var(--gold);
-}
-
-/* BASE DES SECTIONS */
+/* =========================================
+   STRUCTURE DES SECTIONS
+========================================= */
 
 .section-padding {
-  padding: 110px 10%;
+  padding: 105px 10%;
 }
 
 .section-number {
-  color: #9c8457;
-  font-size: 10px;
-  letter-spacing: 2px;
+  display: inline-block;
+  color: var(--gold);
+  font-size: 9px;
   font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
 }
 
 .section-heading {
   display: flex;
-  align-items: end;
   justify-content: space-between;
-  gap: 40px;
-  margin-bottom: 55px;
+  align-items: end;
+  gap: 45px;
+  margin-bottom: 48px;
 }
 
 .section-heading h2,
 .intro h2,
 .cmj-content h2,
 .contact-main h2 {
-  font-size: clamp(37px, 4.5vw, 57px);
-  line-height: 1.13;
+  margin-top: 17px;
+
   color: var(--green);
-  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.4vw, 57px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.8px;
 }
 
 h2 em {
-  color: #a58c5c;
-  font-weight: 600;
+  color: #a48b5d;
+  font-weight: 500;
 }
 
 .section-heading > p {
   max-width: 350px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
   padding-bottom: 5px;
+
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
 }
 
-/* INTRO */
+/* =========================================
+   INTRODUCTION
+========================================= */
 
 .intro {
   display: grid;
   grid-template-columns: 0.65fr 1.35fr;
-  gap: 50px;
+  gap: 55px;
+
   background: var(--cream);
 }
 
 .intro-content {
-  max-width: 720px;
+  max-width: 690px;
 }
 
 .intro-content p {
+  max-width: 620px;
   margin-top: 25px;
-  max-width: 650px;
-  font-size: 15px;
-  line-height: 1.9;
+
   color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+
   margin-top: 23px;
+  padding-bottom: 6px;
+
   color: var(--green);
-  font-size: 12px;
-  font-weight: 700;
   border-bottom: 1px solid var(--gold);
-  padding-bottom: 7px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: gap 0.25s;
+}
+
+.text-link:hover {
+  gap: 19px;
 }
 
 .text-link span {
-  color: #a58c5c;
+  color: var(--gold);
 }
 
-/* SERVICES */
+/* =========================================
+   SERVICES
+========================================= */
 
 .services {
   background: var(--sage-light);
@@ -347,82 +461,111 @@ h2 em {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
 }
 
 .service-card {
   position: relative;
+  min-height: 235px;
+  padding: 28px 23px 42px;
+
   background: white;
-  min-height: 230px;
-  padding: 28px 23px;
-  transition: 0.25s;
+  border: 1px solid rgba(48, 75, 61, 0.04);
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
 }
 
 .service-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 30px rgba(40, 60, 45, 0.09);
+  box-shadow: var(--shadow);
+  border-color: var(--sage);
 }
 
 .service-icon {
   display: block;
-  font-size: 29px;
-  color: #9d865a;
   margin-bottom: 28px;
+
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1;
 }
 
 .service-card h3 {
-  font-size: 18px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
+
   color: var(--green);
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .service-card p {
-  font-size: 12px;
-  line-height: 1.7;
   color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
 }
 
 .card-arrow {
   position: absolute;
-  bottom: 23px;
-  right: 23px;
-  color: #9d865a;
+  right: 22px;
+  bottom: 20px;
+
+  color: var(--gold);
+  font-size: 16px;
+  transition: transform 0.25s;
 }
 
-/* CMJ */
+.service-card:hover .card-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   CONSEIL MUNICIPAL DES JEUNES
+========================================= */
 
 .cmj-section {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 9%;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
+  gap: 8%;
+
   background: var(--cream);
 }
 
 .cmj-visual {
-  min-height: 490px;
-  background:
-    radial-gradient(circle at 75% 20%, rgba(197, 166, 108, 0.35), transparent 30%),
-    linear-gradient(145deg, #dce5d8, #a9bca9);
   position: relative;
-  overflow: hidden;
+  min-height: 480px;
+
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(197, 166, 108, 0.34),
+      transparent 30%
+    ),
+    linear-gradient(145deg, #e1e9dd, #b8c9b8);
 }
 
 .cmj-visual::before,
 .cmj-visual::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(48, 75, 61, 0.25);
+
+  border: 1px solid rgba(48, 75, 61, 0.2);
   border-radius: 50%;
 }
 
 .cmj-visual::before {
-  width: 330px;
-  height: 330px;
+  width: 320px;
+  height: 320px;
 }
 
 .cmj-visual::after {
@@ -438,65 +581,75 @@ h2 em {
 
 .cmj-sticker {
   display: inline-block;
+  margin-bottom: 22px;
+  padding: 9px 17px;
+
   background: var(--green);
   color: white;
-  padding: 10px 17px;
-  font-size: 11px;
+
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 22px;
 }
 
 .cmj-big-text {
   display: block;
-  font-family: "Playfair Display", serif;
-  font-weight: 700;
+
   color: var(--green);
-  font-size: clamp(50px, 6vw, 75px);
+  font-family: var(--serif);
+  font-size: clamp(52px, 6vw, 74px);
+  font-weight: 700;
   line-height: 0.95;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }
 
 .cmj-bottom-text {
   display: block;
-  margin-top: 25px;
+  margin-top: 24px;
+
   color: var(--green);
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 1px;
 }
 
 .cmj-content h2 {
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .cmj-content > p {
-  font-size: 14px;
-  line-height: 1.9;
+  margin-bottom: 15px;
+
   color: var(--muted);
-  margin-bottom: 17px;
+  font-size: 13px;
+  line-height: 1.95;
 }
 
 .cmj-highlight {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 19px 22px;
-  border-left: 3px solid var(--gold);
+  gap: 5px;
+
+  margin: 27px 0;
+  padding: 18px 22px;
+
   background: var(--sage-light);
-  margin: 28px 0;
+  border-left: 3px solid var(--gold);
 }
 
 .cmj-highlight strong {
   color: var(--green);
-  font-family: "Playfair Display", serif;
+  font-family: var(--serif);
   font-size: 21px;
 }
 
 .cmj-highlight span {
-  font-size: 12px;
   color: var(--muted);
+  font-size: 11px;
 }
 
-/* PROJETS */
+/* =========================================
+   PROJETS
+========================================= */
 
 .projects-section {
   background: var(--sage-light);
@@ -504,27 +657,32 @@ h2 em {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
 .project-card {
-  background: white;
   overflow: hidden;
-  transition: 0.25s;
+  background: white;
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
 }
 
 .project-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 35px rgba(40, 60, 45, 0.08);
+  box-shadow: var(--shadow);
 }
 
 .project-illustration {
-  height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
+  height: 215px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   overflow: hidden;
 }
 
@@ -532,7 +690,8 @@ h2 em {
 .project-illustration::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(48, 75, 61, 0.18);
+
+  border: 1px solid rgba(48, 75, 61, 0.17);
   border-radius: 50%;
 }
 
@@ -542,20 +701,20 @@ h2 em {
 }
 
 .project-illustration::after {
-  width: 310px;
-  height: 310px;
+  width: 315px;
+  height: 315px;
 }
 
 .project-transport {
-  background: #dce5d8;
+  background: #dce6d9;
 }
 
 .project-urban {
-  background: #e9e1d1;
+  background: #e9e3d6;
 }
 
 .project-school {
-  background: #d9e3e5;
+  background: #dce7e7;
 }
 
 .project-nature {
@@ -564,46 +723,51 @@ h2 em {
 
 .project-illustration > span:first-child {
   position: absolute;
-  top: 22px;
-  left: 24px;
+  top: 20px;
+  left: 23px;
+
   color: var(--green);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .illustration-symbol {
+  position: relative;
   z-index: 1;
+
   color: var(--green);
-  font-family: "Playfair Display", serif;
-  font-size: 90px;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-size: 82px;
 }
 
 .project-info {
-  padding: 27px;
+  padding: 27px 28px 30px;
 }
 
 .project-category {
-  color: #a58c5c;
+  color: var(--gold);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .project-info h3 {
+  margin: 11px 0 10px;
+
   color: var(--green);
-  font-size: 24px;
-  margin: 12px 0;
+  font-size: 23px;
 }
 
 .project-info p {
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.9;
 }
 
-/* AGENDA */
+/* =========================================
+   AGENDA
+========================================= */
 
 .agenda-section {
   background: var(--cream);
@@ -612,30 +776,33 @@ h2 em {
 .agenda-content {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 60px;
+  gap: 55px;
 }
 
 .agenda-message {
-  padding: 35px;
+  padding: 38px;
   background: var(--sage);
 }
 
 .agenda-symbol {
-  font-size: 38px;
-  color: #a58c5c;
+  color: var(--gold);
+  font-size: 37px;
 }
 
 .agenda-message h3 {
-  font-size: 31px;
+  margin: 20px 0 14px;
+
   color: var(--green);
-  margin: 20px 0 15px;
+  font-size: 30px;
+  line-height: 1.2;
 }
 
 .agenda-message p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
   margin-bottom: 25px;
+
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
 }
 
 .agenda-side {
@@ -649,127 +816,151 @@ h2 em {
   grid-template-columns: 40px 1fr 20px;
   align-items: center;
   gap: 15px;
-  padding: 25px 0;
-  border-bottom: 1px solid #deded5;
+
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .agenda-index {
-  color: #a58c5c;
-  font-family: "Playfair Display", serif;
+  color: var(--gold);
+  font-family: var(--serif);
   font-size: 19px;
 }
 
 .agenda-line strong {
-  font-size: 14px;
   color: var(--green);
+  font-size: 13px;
 }
 
 .agenda-line p {
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 12px;
-  margin-top: 7px;
+  font-size: 11px;
 }
 
 .agenda-line > span:last-child {
-  color: #a58c5c;
+  color: var(--gold);
 }
 
-/* ACTUALITES */
+/* =========================================
+   ACTUALITÉS
+========================================= */
 
 .news-section {
   background: var(--sage-light);
 }
 
 .news-card {
-  background: white;
   display: grid;
-  grid-template-columns: 90px 1fr 40px;
+  grid-template-columns: 75px 1fr 35px;
   align-items: center;
   gap: 25px;
-  padding: 35px;
+
+  padding: 32px;
+  background: white;
+
+  transition: box-shadow 0.3s;
+}
+
+.news-card:hover {
+  box-shadow: var(--shadow);
 }
 
 .news-icon {
-  width: 65px;
-  height: 65px;
-  background: var(--sage);
+  width: 60px;
+  height: 60px;
+
   display: grid;
   place-items: center;
+
+  background: var(--sage);
   color: var(--green);
-  font-size: 28px;
+  font-size: 25px;
 }
 
 .news-text h3 {
-  color: var(--green);
-  font-size: 23px;
   margin: 10px 0;
+
+  color: var(--green);
+  font-size: 22px;
 }
 
 .news-text p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.8;
 }
 
 .news-arrow {
-  font-size: 23px;
-  color: #a58c5c;
+  color: var(--gold);
+  font-size: 22px;
+  transition: transform 0.25s;
 }
 
-/* CONTACT */
+.news-card:hover .news-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   CONTACT
+========================================= */
 
 .contact-section {
-  background: var(--green);
-  color: white;
   display: grid;
   grid-template-columns: 1fr 0.8fr;
-  gap: 80px;
+  gap: 75px;
+
+  background: var(--green-dark);
+  color: white;
 }
 
 .contact-main .section-number {
-  color: #d4bd8e;
+  color: var(--gold-light);
 }
 
 .contact-main h2 {
+  margin-bottom: 22px;
   color: white;
-  margin-bottom: 20px;
 }
 
 .contact-main h2 em {
-  color: #d4bd8e;
+  color: var(--gold-light);
 }
 
 .contact-main > p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 400px;
+  max-width: 390px;
   margin-bottom: 25px;
+
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  line-height: 1.9;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 27px;
+  gap: 24px;
 }
 
 .contact-details > div {
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.17);
 }
 
 .contact-details span {
+  color: var(--gold-light);
   font-size: 9px;
-  letter-spacing: 2px;
-  color: #d4bd8e;
   font-weight: 700;
+  letter-spacing: 2px;
 }
 
 .contact-details p {
-  font-size: 14px;
+  margin-top: 9px;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
   line-height: 1.8;
-  margin-top: 10px;
 }
 
 .contact-details a {
@@ -777,38 +968,70 @@ h2 em {
   text-underline-offset: 4px;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .footer {
-  padding: 30px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  background: #192b22;
+  gap: 25px;
+
+  padding: 28px 8%;
+  background: var(--green-deep);
   color: white;
 }
 
 .footer-logo .logo-symbol {
-  border-color: white;
+  color: white;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-logo .logo-text strong {
   color: white;
 }
 
 .footer-logo .logo-text small {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .footer p {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9px;
 }
 
 .back-top {
-  font-size: 11px;
-  color: #d4bd8e;
+  color: var(--gold-light);
+  font-size: 10px;
+  transition: color 0.2s;
 }
 
-/* RESPONSIVE */
+.back-top:hover {
+  color: white;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   TABLETTES
+========================================= */
 
 @media (max-width: 1050px) {
   .header {
@@ -821,39 +1044,63 @@ h2 em {
   }
 
   .navigation a {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .section-padding {
-    padding: 85px 7%;
+    padding-left: 7%;
+    padding-right: 7%;
   }
 
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .cmj-section {
+    gap: 5%;
+  }
 }
+
+/* =========================================
+   MOBILES
+========================================= */
 
 @media (max-width: 760px) {
   .header {
     min-height: 75px;
+    padding: 12px 6%;
   }
 
   .menu-toggle {
     display: block;
+    padding: 5px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px 0;
+    background: var(--green);
+    transition: 0.2s;
   }
 
   .navigation {
     display: none;
+
     position: absolute;
     top: 75px;
     left: 0;
     right: 0;
+
+    padding: 15px 6%;
     background: var(--cream);
-    padding: 20px 7%;
+
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
   }
 
   .navigation.active {
@@ -861,19 +1108,19 @@ h2 em {
   }
 
   .navigation a {
-    padding: 15px 0;
-    border-bottom: 1px solid #e4e3db;
-    font-size: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
   }
 
   .navigation .nav-contact {
     margin-top: 12px;
-    padding: 14px;
+    padding: 13px;
     text-align: center;
   }
 
   .hero {
-    min-height: 590px;
+    min-height: 550px;
     height: 75vh;
     background-position: 55% center;
   }
@@ -883,11 +1130,11 @@ h2 em {
   }
 
   .hero h1 {
-    font-size: 51px;
+    font-size: clamp(43px, 10vw, 58px);
   }
 
   .hero-content p {
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .hero-note {
@@ -897,12 +1144,7 @@ h2 em {
   }
 
   .section-padding {
-    padding: 70px 7%;
-  }
-
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 25px;
+    padding: 72px 7%;
   }
 
   .section-heading {
@@ -914,47 +1156,73 @@ h2 em {
     margin-top: 20px;
   }
 
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
   .services-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
   }
 
   .service-card {
-    padding: 22px 17px;
-    min-height: 220px;
+    min-height: 215px;
+    padding: 22px 16px 40px;
+  }
+
+  .service-card h3 {
+    font-size: 15px;
+  }
+
+  .service-card p {
+    font-size: 10px;
   }
 
   .cmj-section {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 38px;
   }
 
   .cmj-visual {
-    min-height: 370px;
+    min-height: 360px;
   }
 
   .cmj-big-text {
-    font-size: 65px;
+    font-size: 61px;
   }
 
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .project-illustration {
+    height: 195px;
   }
 
   .agenda-content {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 28px;
+  }
+
+  .agenda-message {
+    padding: 28px;
   }
 
   .news-card {
     grid-template-columns: 55px 1fr;
-    padding: 23px;
     gap: 15px;
+    padding: 22px;
   }
 
   .news-icon {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .news-text h3 {
+    font-size: 18px;
   }
 
   .news-arrow {
@@ -963,18 +1231,28 @@ h2 em {
 
   .contact-section {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
   }
 
   .footer {
     flex-direction: column;
     align-items: flex-start;
+    padding: 30px 7%;
   }
 }
 
+/* =========================================
+   PETITS MOBILES
+========================================= */
+
 @media (max-width: 420px) {
-  .services-grid {
-    grid-template-columns: 1fr;
+  .logo-symbol {
+    width: 39px;
+    height: 39px;
+  }
+
+  .logo-text strong {
+    font-size: 10px;
   }
 
   .hero h1 {
@@ -982,20 +1260,28 @@ h2 em {
   }
 
   .hero-buttons {
-    flex-direction: column;
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 180px;
   }
 
   .cmj-visual {
-    min-height: 320px;
+    min-height: 310px;
   }
 
   .cmj-big-text {
-    font-size: 55px;
+    font-size: 53px;
   }
 
-  .project-illustration {
-    height: 180px;
+  .project-info {
+    padding: 22px;
   }
 
   .news-card {
@@ -1004,5 +1290,24 @@ h2 em {
 
   .news-arrow {
     grid-column: 1;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
