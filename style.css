@@ -118,3 +118,42 @@ footer a{color:#fff}
   .tools label,.tools input,.tools select{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* ===== Finitions ===== */
+/* Arbres derrière les collines */
+.hero{background:
+  radial-gradient(circle at 50% 50%,#2a6e54 0 69%,transparent 71%) 6% calc(100% - 3.2rem)/4.5rem 4.5rem no-repeat,
+  radial-gradient(circle at 50% 50%,#35845f 0 69%,transparent 71%) 12% calc(100% - 2.6rem)/3rem 3rem no-repeat,
+  radial-gradient(circle at 50% 50%,#2a6e54 0 69%,transparent 71%) 58% calc(100% - 2.8rem)/3.6rem 3.6rem no-repeat,
+  radial-gradient(circle at 50% 50%,#3d9069 0 69%,transparent 71%) 93% calc(100% - 4rem)/5rem 5rem no-repeat,
+  radial-gradient(60rem 30rem at 85% 0%,rgb(245 138 75/.22),transparent 70%),
+  linear-gradient(160deg,#0b2a23,#14483a)}
+.ticket{animation:poser .8s .15s cubic-bezier(.2,.9,.3,1.25) backwards}
+@keyframes poser{from{opacity:0;translate:0 2.5rem;rotate:8deg}}
+
+/* Titres signés d'une feuille */
+section:not(.hero) h2::after{content:"";display:block;width:3.2rem;height:.85rem;margin-top:.9rem;border-radius:100% 0;background:var(--orange)}
+
+/* Agenda : trois teintes en alternance */
+#events li:nth-child(3n+1) .date{background:var(--menthe);color:#10372e}
+#events li:nth-child(3n+2) .date{background:#ffe0cd;color:#6b2c08}
+#events li:nth-child(3n) .date{background:#d8e9f8;color:#163f63}
+
+/* Survols et ouverture des rubriques */
+.news article,address{transition:translate .25s,box-shadow .25s}
+.news article:hover,address:hover{translate:0 -4px;box-shadow:0 22px 40px -22px rgb(16 55 46/.45)}
+details[open] ul{animation:ouvrir .25s ease-out}
+@keyframes ouvrir{from{opacity:0;translate:0 -.5rem}}
+summary:hover::after{background:var(--orange);color:#14231d}
+input:hover,select:hover{border-color:var(--feuille)}
+html{scrollbar-color:var(--feuille) var(--fond)}
+
+@media print{
+  .top,.tools,.btn,#menu{display:none!important}
+  body,.hero,.band,footer{background:#fff!important;color:#000!important}
+  .hero{min-height:0;padding-bottom:1rem}
+  .hero::before,.hero::after{display:none}
+  section{padding:1rem 0}
+  #events li,.news article,address{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){.ticket,details[open] ul{animation:none}}
