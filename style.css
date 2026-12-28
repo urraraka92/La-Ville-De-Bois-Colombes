@@ -157,3 +157,27 @@ html{scrollbar-color:var(--feuille) var(--fond)}
   #events li,.news article,address{break-inside:avoid}
 }
 @media(prefers-reduced-motion:reduce){.ticket,details[open] ul{animation:none}}
+
+/* ===== Relief : trois niveaux d'ombre ===== */
+:root{
+  --o1:0 1px 2px rgb(8 40 32/.08),0 4px 10px -4px rgb(8 40 32/.14);
+  --o2:0 2px 4px rgb(8 40 32/.06),0 10px 20px -6px rgb(8 40 32/.16),0 24px 40px -20px rgb(8 40 32/.22);
+  --o3:0 4px 8px rgb(8 40 32/.08),0 18px 32px -8px rgb(8 40 32/.22),0 40px 64px -24px rgb(8 40 32/.36);
+}
+.top{box-shadow:0 8px 24px -12px rgb(0 0 0/.55)}
+h1{text-shadow:0 2px 2px rgb(0 0 0/.25),0 14px 34px rgb(0 0 0/.35)}
+.ticket{box-shadow:0 2px 4px rgb(0 0 0/.2),0 18px 30px -10px rgb(0 0 0/.4),0 48px 80px -24px rgb(0 0 0/.65)}
+.btn{box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 3px 6px rgb(0 0 0/.25),0 14px 28px -10px var(--orange)}
+.btn:active{translate:0 1px;box-shadow:inset 0 3px 6px rgb(0 0 0/.2)}
+.tools{box-shadow:inset 0 1px 3px rgb(8 40 32/.12)}
+.tools input,.tools select,.chips a{box-shadow:var(--o1)}
+.tabs button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--orange),var(--o2)}
+#events li,details{box-shadow:var(--o1)}
+#events li:hover,details:hover,.chips a:hover{box-shadow:var(--o2)}
+.date{box-shadow:inset 0 1px 0 rgb(255 255 255/.6),var(--o1)}
+.news article,address,details[open]{box-shadow:var(--o2)}
+.news article:hover,address:hover{box-shadow:var(--o3)}
+.news article:first-child{box-shadow:var(--o3)}
+details li a:hover{box-shadow:inset 4px 0 0 var(--orange),var(--o1)}
+.band{box-shadow:inset 0 10px 18px -14px rgb(8 40 32/.3),inset 0 -10px 18px -14px rgb(8 40 32/.3)}
+footer{box-shadow:inset 0 14px 24px -16px rgb(0 0 0/.6)}
